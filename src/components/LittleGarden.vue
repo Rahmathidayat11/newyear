@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { ref } from 'vue';
+import { vReveal } from '@/directives/reveal';
 
 const bloomed = ref(false);
 </script>
 
 <template>
   <section class="garden-section" aria-labelledby="garden-title">
-    <h2 id="garden-title" class="garden-title">A Little Garden for You</h2>
-    <p class="garden-subtitle">A little place filled with love.</p>
+    <h2 id="garden-title" class="garden-title" v-reveal="{ gate: true }">
+      A Little Garden for You
+    </h2>
+    <p class="garden-subtitle" v-reveal="{ gate: true }">A little place filled with love.</p>
 
     <div class="garden" :class="{ 'garden--bloomed': bloomed }">
       <div class="garden-decor" aria-hidden="true">
@@ -57,7 +60,7 @@ const bloomed = ref(false);
       </div>
     </div>
 
-    <div class="garden-actions">
+    <div class="garden-actions" v-reveal="{ gate: true }">
       <button type="button" class="garden-button" @click="bloomed = true">
         {{ bloomed ? 'You made my garden bloom ♡' : 'Touch the Flowers' }}
       </button>
@@ -116,6 +119,31 @@ const bloomed = ref(false);
   font-size: clamp(0.95rem, 3.4vw, 1.05rem);
   line-height: 1.6;
   opacity: 0.78;
+}
+
+/* Title, subtitle and button rise in once they scroll into view. */
+.garden-title,
+.garden-subtitle,
+.garden-actions {
+  animation: garden-rise-in 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-play-state: paused;
+}
+
+.garden-title.is-revealed,
+.garden-subtitle.is-revealed,
+.garden-actions.is-revealed {
+  animation-play-state: running;
+}
+
+@keyframes garden-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .garden {
@@ -367,6 +395,7 @@ const bloomed = ref(false);
   flex: none;
   width: 2.6rem;
   height: var(--flower-height, 6rem);
+  transform-origin: bottom center;
 }
 
 .flower--1 {
@@ -467,6 +496,20 @@ const bloomed = ref(false);
 .garden--bloomed .flower__center {
   animation: garden-center-pop 700ms cubic-bezier(0.22, 1, 0.36, 1)
     calc(var(--bloom-delay, 0ms) + 150ms) both;
+}
+
+.garden--bloomed .flower {
+  animation: flower-sway 4.6s ease-in-out calc(var(--bloom-delay, 0ms) + 950ms) infinite;
+}
+
+@keyframes flower-sway {
+  0%,
+  100% {
+    rotate: -1.6deg;
+  }
+  50% {
+    rotate: 1.6deg;
+  }
 }
 
 @keyframes garden-bloom {
@@ -601,10 +644,14 @@ const bloomed = ref(false);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .garden-title,
+  .garden-subtitle,
+  .garden-actions,
   .garden-message,
   .butterfly,
   .firefly,
   .sparkle,
+  .garden--bloomed .flower,
   .garden--bloomed .flower__petals,
   .garden--bloomed .flower__center {
     animation: none;

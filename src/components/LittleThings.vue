@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Heart } from 'lucide-vue-next';
+import { vReveal } from '@/directives/reveal';
 
 interface LittleThing {
   title: string;
@@ -43,6 +44,7 @@ const littleThings: LittleThing[] = [
           v-for="(thing, index) in littleThings"
           :key="thing.title"
           class="little-things__item"
+          v-reveal="{ gate: true }"
         >
           <article class="little-card" :class="`little-card--${index + 1}`">
             <span class="little-card__icon" aria-hidden="true">
@@ -132,6 +134,23 @@ const littleThings: LittleThing[] = [
     0 10px 24px -16px rgb(185 110 133 / 0.35);
   animation: little-card-rise 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: var(--card-delay, 0ms);
+  animation-play-state: paused;
+  transition:
+    translate 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease;
+}
+
+.little-things__item.is-revealed .little-card {
+  animation-play-state: running;
+}
+
+@media (hover: hover) {
+  .little-card:hover {
+    translate: 0 -5px;
+    box-shadow:
+      0 2px 4px rgb(185 110 133 / 0.1),
+      0 16px 32px -18px rgb(185 110 133 / 0.45);
+  }
 }
 
 .little-card::after {
@@ -288,6 +307,10 @@ const littleThings: LittleThing[] = [
   .little-card,
   .little-card__heart {
     animation: none;
+  }
+
+  .little-card:hover {
+    translate: none;
   }
 }
 </style>

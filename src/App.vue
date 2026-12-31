@@ -48,14 +48,25 @@ function handleOpened() {
   width: 100%;
 }
 
-.section-fade-enter-active,
+.section-fade-enter-active {
+  transition: opacity 700ms ease;
+}
+
 .section-fade-leave-active {
-  transition: opacity 600ms ease;
+  transition:
+    opacity 550ms ease,
+    transform 550ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .section-fade-enter-from,
 .section-fade-leave-to {
   opacity: 0;
+}
+
+/* Only the envelope recedes during the leave phase. The story flow fades in without a
+   transform so the fixed navigation and music pill stay anchored to the viewport. */
+.section-fade-leave-to:not(.story-flow) {
+  transform: scale(0.96);
 }
 
 @media (max-width: 900px) {

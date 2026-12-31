@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Heart } from 'lucide-vue-next';
+import { vReveal } from '@/directives/reveal';
 
 const greeting = 'My dearest,';
 
@@ -21,7 +22,7 @@ const signature = 'Yours, always.';
         <h2 id="love-letter-title" class="love-letter__title">A Letter for You</h2>
       </header>
 
-      <article class="letter-paper">
+      <article class="letter-paper" v-reveal="{ gate: true }">
         <div class="letter-frame" aria-hidden="true">
           <span class="letter-corner letter-corner--tl"></span>
           <span class="letter-corner letter-corner--tr"></span>
@@ -37,17 +38,18 @@ const signature = 'Yours, always.';
           <span class="letter-ornament__line"></span>
         </div>
 
-        <p class="letter-greeting">{{ greeting }}</p>
+        <p class="letter-greeting" v-reveal>{{ greeting }}</p>
 
         <p
-          v-for="paragraph in paragraphs"
+          v-for="(paragraph, index) in paragraphs"
           :key="paragraph"
           class="letter-paragraph"
+          v-reveal="{ variant: 'up', delay: 80 + index * 70 }"
         >
           {{ paragraph }}
         </p>
 
-        <div class="letter-signoff">
+        <div class="letter-signoff" v-reveal="{ variant: 'up', delay: 120 }">
           <p class="letter-closing">{{ closing }}</p>
           <p class="letter-signature">{{ signature }}</p>
         </div>
@@ -100,6 +102,11 @@ const signature = 'Yours, always.';
     0 24px 44px -24px rgb(185 110 133 / 0.38),
     0 44px 72px -38px rgb(99 46 69 / 0.24);
   animation: letter-paper-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-play-state: paused;
+}
+
+.letter-paper.is-revealed {
+  animation-play-state: running;
 }
 
 .letter-frame {

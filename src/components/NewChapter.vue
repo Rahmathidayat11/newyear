@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Heart, Star } from 'lucide-vue-next';
+import { vReveal } from '@/directives/reveal';
 
 interface Wish {
   title: string;
@@ -50,7 +51,12 @@ const wishes: Wish[] = [
       </header>
 
       <ul class="wishes">
-        <li v-for="wish in wishes" :key="wish.title" class="wishes__item">
+        <li
+          v-for="wish in wishes"
+          :key="wish.title"
+          class="wishes__item"
+          v-reveal="{ gate: true }"
+        >
           <article class="wish-card">
             <span class="wish-card__decor" aria-hidden="true">
               <Star
@@ -236,6 +242,11 @@ const wishes: Wish[] = [
     0 24px 48px -30px rgb(99 46 69 / 0.22),
     inset 0 1px 0 rgb(255 255 255 / 0.85);
   animation: wish-card-rise 850ms cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0ms) both;
+  animation-play-state: paused;
+}
+
+.wishes__item.is-revealed .wish-card {
+  animation-play-state: running;
 }
 
 .wish-card::before {

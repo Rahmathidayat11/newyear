@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Camera } from 'lucide-vue-next';
+import { vReveal } from '@/directives/reveal';
 
 interface GalleryPhoto {
   label: string;
@@ -44,6 +45,7 @@ function handleImageError(index: number) {
             'gallery-item--featured': index === 0,
             'gallery-item--wide': index === photos.length - 1,
           }"
+          v-reveal="{ variant: 'scale', delay: (index % 2) * 110 }"
         >
           <figure class="gallery-card">
             <div class="gallery-frame">
@@ -181,6 +183,7 @@ function handleImageError(index: number) {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gallery-placeholder {
@@ -231,7 +234,22 @@ function handleImageError(index: number) {
 .gallery-placeholder__icon {
   opacity: 0.85;
   transform-origin: center;
+  animation: gallery-icon-bob 4.8s ease-in-out infinite;
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item:nth-child(even) .gallery-placeholder__icon {
+  animation-delay: -2.4s;
+}
+
+@keyframes gallery-icon-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -5px;
+  }
 }
 
 .gallery-placeholder__label {
@@ -295,7 +313,7 @@ function handleImageError(index: number) {
   }
 
   .gallery-card:hover {
-    transform: scale(1.02);
+    transform: translateY(-5px) scale(1.02);
     box-shadow:
       0 2px 4px rgb(185 110 133 / 0.12),
       0 10px 22px -8px rgb(185 110 133 / 0.3),
@@ -304,7 +322,27 @@ function handleImageError(index: number) {
   }
 
   .gallery-card:hover .gallery-placeholder__icon {
-    transform: rotate(-10deg);
+    transform: rotate(-10deg) scale(1.08);
+  }
+
+  .gallery-card:hover .gallery-image {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-placeholder__icon {
+    animation: none;
+  }
+
+  .gallery-card,
+  .gallery-card:hover {
+    transform: none;
+  }
+
+  .gallery-card:hover .gallery-image,
+  .gallery-card:hover .gallery-placeholder__icon {
+    transform: none;
   }
 }
 </style>

@@ -161,6 +161,18 @@ async function toggleMusic() {
   box-shadow:
     0 6px 18px rgb(99 46 69 / 0.16),
     0 2px 5px rgb(99 46 69 / 0.1);
+  animation: music-pill-in 650ms cubic-bezier(0.22, 1, 0.36, 1) 450ms both;
+}
+
+@keyframes music-pill-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .bg-music {
@@ -326,6 +338,10 @@ async function toggleMusic() {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .bg-music-controls {
+    animation: none;
+  }
+
   .bg-music,
   .bg-music:hover,
   .bg-music:active,

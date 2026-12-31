@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { vReveal } from '@/directives/reveal';
+
 defineOptions({ name: 'FinalPage' });
 </script>
 
@@ -22,7 +24,7 @@ defineOptions({ name: 'FinalPage' });
       <span class="final-page__star final-page__star--5"></span>
     </div>
 
-    <div class="final-page__inner">
+    <div class="final-page__inner" v-reveal="{ gate: true }">
       <span class="final-page__heart" aria-hidden="true"></span>
       <h2 id="final-title" class="final-page__title">And Into Another Year, With You</h2>
       <p class="final-page__message">
@@ -67,6 +69,23 @@ defineOptions({ name: 'FinalPage' });
   z-index: 1;
   max-width: 40rem;
   margin-inline: auto;
+}
+
+/* Entrance keyframes below wait until the closing content scrolls into view. */
+.final-page__inner .final-page__heart,
+.final-page__inner .final-page__title,
+.final-page__inner .final-page__message,
+.final-page__inner .final-page__divider,
+.final-page__inner .final-page__closing {
+  animation-play-state: paused;
+}
+
+.final-page__inner.is-revealed .final-page__heart,
+.final-page__inner.is-revealed .final-page__title,
+.final-page__inner.is-revealed .final-page__message,
+.final-page__inner.is-revealed .final-page__divider,
+.final-page__inner.is-revealed .final-page__closing {
+  animation-play-state: running;
 }
 
 .final-page__light {
