@@ -336,19 +336,4 @@ async function toggleMusic() {
     width: 3.75rem;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-music-controls {
-    animation: none;
-  }
-
-  .bg-music,
-  .bg-music:hover,
-  .bg-music:active,
-  .bg-music__mute,
-  .bg-music__mute:active {
-    transition: none;
-    transform: none;
-  }
-}
 </style>

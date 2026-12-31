@@ -409,15 +409,4 @@ defineOptions({ name: 'FinalPage' });
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .final-page__heart,
-  .final-page__title,
-  .final-page__message,
-  .final-page__divider,
-  .final-page__closing,
-  .final-page__mini-heart,
-  .final-page__star {
-    animation: none;
-  }
-}
 </style>

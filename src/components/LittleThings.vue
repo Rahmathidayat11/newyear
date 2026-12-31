@@ -303,14 +303,4 @@ const littleThings: LittleThing[] = [
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .little-card,
-  .little-card__heart {
-    animation: none;
-  }
-
-  .little-card:hover {
-    translate: none;
-  }
-}
 </style>

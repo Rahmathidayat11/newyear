@@ -643,26 +643,6 @@ const bloomed = ref(false);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .garden-title,
-  .garden-subtitle,
-  .garden-actions,
-  .garden-message,
-  .butterfly,
-  .firefly,
-  .sparkle,
-  .garden--bloomed .flower,
-  .garden--bloomed .flower__petals,
-  .garden--bloomed .flower__center {
-    animation: none;
-  }
-
-  .garden-button:hover,
-  .garden-button:active {
-    transform: none;
-  }
-}
-
 @media (min-width: 640px) {
   .garden {
     padding: 2.75rem 1.75rem 1.25rem;

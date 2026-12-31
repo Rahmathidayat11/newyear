@@ -330,19 +330,4 @@ function handleImageError(index: number) {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gallery-placeholder__icon {
-    animation: none;
-  }
-
-  .gallery-card,
-  .gallery-card:hover {
-    transform: none;
-  }
-
-  .gallery-card:hover .gallery-image,
-  .gallery-card:hover .gallery-placeholder__icon {
-    transform: none;
-  }
-}
 </style>

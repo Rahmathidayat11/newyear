@@ -72,20 +72,6 @@
     outline-offset: 3px;
     border-radius: 2px;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-    }
-  }
 }
 
 /* ============================================================
@@ -182,8 +168,8 @@
    Global animation utilities
    Durations stay within 0.5s–4s. Only decorative effects loop;
    entrances run once and keep their end state via `both`.
-   The prefers-reduced-motion rule in the base layer collapses
-   durations and limits every animation to a single iteration.
+   Motion is part of the keepsake experience, so the site always
+   plays its animations regardless of the OS reduced-motion flag.
    ============================================================ */
 
 @keyframes fade-in {
@@ -447,13 +433,4 @@
   transform: none;
   filter: none;
   will-change: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    transition: none !important;
-  }
 }

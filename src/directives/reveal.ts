@@ -37,14 +37,6 @@ function getObserver(): IntersectionObserver | null {
   return observer;
 }
 
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-}
-
 function parseOptions(value: unknown): RevealOptions {
   if (typeof value === 'number') return { delay: value };
   if (typeof value === 'string') return { variant: value as RevealVariant };
@@ -61,22 +53,22 @@ function parseOptions(value: unknown): RevealOptions {
  *   v-reveal="{ gate: true }"                 only adds `.is-revealed` on first view
  *
  * Styling lives in `src/styles/main.css` (`[data-reveal]`). Elements stay in the layout
- * while hidden, so revealing them never shifts the page. Respects prefers-reduced-motion
- * and falls back to instantly visible when IntersectionObserver is unavailable.
+ * while hidden, so revealing them never shifts the page. Falls back to instantly visible
+ * when IntersectionObserver is unavailable. The site always plays its animations,
+ * regardless of the operating system's reduced-motion preference.
  */
 export const vReveal: Directive<HTMLElement, RevealOptions | number | string | undefined> = {
-  mounted(el, binding) {
+  // Set the hidden state before the element is patched into the DOM, so the browser
+  // paints it hidden from the start (no visible fade-out while waiting to scroll in).
+  beforeMount(el, binding) {
     const { delay = 0, variant, gate = false } = parseOptions(binding.value);
 
     if (!gate) el.dataset.reveal = variant ?? 'up';
     if (delay > 0) el.style.setProperty('--reveal-delay', `${delay}ms`);
+  },
 
+  mounted(el) {
     const reveal = () => el.classList.add(REVEALED_CLASS);
-
-    if (prefersReducedMotion()) {
-      reveal();
-      return;
-    }
 
     const io = getObserver();
     if (!io) {

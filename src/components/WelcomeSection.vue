@@ -344,14 +344,4 @@ import { Heart } from 'lucide-vue-next';
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .welcome-heart,
-  .welcome-heading,
-  .welcome-subtitle,
-  .welcome-glow,
-  .deco-heart,
-  .deco-dot {
-    animation: none;
-  }
-}
 </style>

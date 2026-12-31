@@ -411,11 +411,4 @@ const wishes: Wish[] = [
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .wish-card,
-  .wish-card__decor-star,
-  .wish-card__decor-heart {
-    animation: none;
-  }
-}
 </style>

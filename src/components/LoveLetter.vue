@@ -321,11 +321,4 @@ const signature = 'Yours, always.';
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .letter-paper,
-  .letter-ornament__heart,
-  .letter-signature {
-    animation: none;
-  }
-}
 </style>

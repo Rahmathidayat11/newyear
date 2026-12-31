@@ -76,11 +76,4 @@ function handleOpened() {
     );
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .section-fade-enter-active,
-  .section-fade-leave-active {
-    transition: none;
-  }
-}
 </style>

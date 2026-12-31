@@ -370,20 +370,4 @@ onBeforeUnmount(() => {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .site-nav__inner,
-  .site-nav__list {
-    animation: none;
-  }
-
-  .site-nav__brand,
-  .site-nav__toggle,
-  .site-nav__link {
-    transition: none;
-  }
-
-  .site-nav__toggle:active {
-    transform: none;
-  }
-}
 </style>

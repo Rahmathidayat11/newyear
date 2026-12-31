@@ -595,24 +595,4 @@ onBeforeUnmount(() => {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .envelope-heading,
-  .envelope-subtitle,
-  .envelope,
-  .envelope::before,
-  .envelope-button,
-  .envelope-sparkle,
-  .envelope-seal,
-  .envelope-opening__glow,
-  .envelope-opening__float-heart,
-  .welcome-screen--visible .welcome-heart,
-  .welcome-screen--visible .welcome-heading {
-    animation: none;
-  }
-
-  .envelope-button:hover:not(:disabled),
-  .envelope-button:active:not(:disabled) {
-    transform: none;
-  }
-}
 </style>
