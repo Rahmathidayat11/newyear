@@ -6,18 +6,60 @@ import { vReveal } from '@/directives/reveal';
 interface GalleryPhoto {
   label: string;
   alt: string;
+  /** Short quote shown beneath the photo. */
+  caption: string;
   /**
    * Local path to the real photo, e.g. '/images/gallery/photo-1.jpg'.
    * Leave empty to keep the elegant template placeholder.
    */
   src: string;
+  /**
+   * CSS object-position that keeps the subject in frame when the photo is
+   * cropped by a tile's aspect ratio. Defaults to center.
+   */
+  position?: string;
 }
 
-const photos: GalleryPhoto[] = Array.from({ length: 6 }, (_, index) => ({
-  label: `Photo ${index + 1}`,
-  alt: `A cherished memory, photo ${index + 1}`,
-  src: '',
-}));
+const photos: GalleryPhoto[] = [
+  {
+    label: 'The Softest One',
+    alt: 'Holding a fluffy pink plush toy at a restaurant table, smiling softly.',
+    caption: 'You make the whole world feel a little softer.',
+    src: '/images/gallery/photo-1.jpg',
+    position: '45% 50%',
+  },
+  {
+    label: 'Café Window',
+    alt: 'Standing in front of a café window, holding an iced coffee.',
+    caption: 'My favorite view is you at a café window.',
+    src: '/images/gallery/photo-2.jpg',
+  },
+  {
+    label: 'Sweetest Treat',
+    alt: 'Holding a cup of chocolate dessert while wearing a floral top and cream cardigan.',
+    caption: 'Sweet moments look good on you.',
+    src: '/images/gallery/photo-3.jpg',
+  },
+  {
+    label: 'Gentle Soul',
+    alt: 'Holding a calico cat close and looking at the camera.',
+    caption: "Even the cat knows you're the gentlest soul.",
+    src: '/images/gallery/photo-4.jpg',
+  },
+  {
+    label: 'Midnight Hush',
+    alt: 'Wearing a purple satin top in a dim room, one finger resting on her lips.',
+    caption: 'Even in the dark, my eyes find only you.',
+    src: '/images/gallery/photo-5.jpg',
+  },
+  {
+    label: 'Sweet Tooth',
+    alt: 'Pouting behind a tall cup of shaved ice topped with chocolate crumbs.',
+    caption: 'Sweeter than dessert, and twice as cute.',
+    src: '/images/gallery/photo-6.jpg',
+    position: '22% 50%',
+  },
+];
 
 const missingPhotos = ref<Record<number, boolean>>({});
 
@@ -54,6 +96,7 @@ function handleImageError(index: number) {
                 class="gallery-image"
                 :src="photo.src"
                 :alt="photo.alt"
+                :style="photo.position ? { objectPosition: photo.position } : undefined"
                 loading="lazy"
                 decoding="async"
                 @error="handleImageError(index)"
@@ -76,7 +119,7 @@ function handleImageError(index: number) {
             </div>
 
             <figcaption class="gallery-caption">
-              Beautiful, in every little way.
+              {{ photo.caption }}
             </figcaption>
           </figure>
         </li>

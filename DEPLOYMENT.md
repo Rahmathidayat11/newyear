@@ -29,12 +29,17 @@ Deploy the contents of `dist/` — never deploy the project root or `node_module
 | Background music | `public/audio/background-music.mp3` | Music button shows "Background music unavailable"; no crash. |
 | Gallery photos | `public/images/gallery/photo-1.jpg` … `photo-6.jpg` | Gallery shows styled placeholders. |
 
-The gallery intentionally ships with placeholders. To use real photos:
+The gallery ships with six bundled photos and its layout intentionally has six slots: the first
+photo is the featured tile, the last photo is the wide tile, and the four between them fill the
+side tiles. To change the photos:
 
-1. Add the image files under `public/images/gallery/`.
-2. Update the `photos` array in `src/components/PhotoGallery.vue` with the real paths (for
-   example `/images/gallery/photo-1.jpg`) and adjust `alt` / captions.
+1. Replace the image files under `public/images/gallery/` (`photo-1.jpg` … `photo-6.jpg`).
+2. Update the `photos` array in `src/components/PhotoGallery.vue` (each entry has `src`, `alt`,
+   `caption`, and an optional `position` for `object-position` crop anchoring).
 3. Rebuild and redeploy.
+
+If a gallery image is missing or fails to load, that tile gracefully falls back to the styled
+placeholder (with the entry's `label`).
 
 To add music, place the audio file at `public/audio/background-music.mp3`. The player never
 autoplays; playback starts only when the visitor clicks the music button.
