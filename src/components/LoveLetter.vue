@@ -2,17 +2,16 @@
 import { Heart } from 'lucide-vue-next';
 import { vReveal } from '@/directives/reveal';
 
-const greeting = 'My dearest,';
+const greeting = 'Happy New Year,';
 
 const paragraphs = [
-  'As another year begins, I just want you to know how grateful I am that you are part of my life.',
-  'You make ordinary moments feel special, and your presence brings warmth to my days.',
-  'I may not always have the perfect words, but I hope you never doubt how much you mean to me.',
-  'Whatever this new year brings, I hope it brings you happiness, peace, and countless reasons to smile.',
+  "I write this on the first day of 2027, and still can't quite believe how this year started. Today I woke up knowing what I previously only dared to hope for. It's official, you are mine, and I am yours.",
+  "I still remember how this all started. September, when we first met, a meeting I never expected would quietly change the rhythm of my day. Then October came, and I finally found the courage to tell you what I had been holding back. And now, at the turn of the year, you give me the answer I've been waiting for. Thank you for choosing me just as the new year was starting, as if the calendar itself was giving its blessing.",
+  "In this new year, I don't expect excessive things. It's enough that you stay healthy, your days are softer than the previous year, and you remain the person who is sensitive to the little things, who likes to write, who makes other people feel seen. And if I can wish for more, let me be the one who stays by your side, accompanying every season that comes.",
 ];
 
-const closing = 'With all my love,';
-const signature = 'Yours, always.';
+const closing = 'Happy New Year,';
+const signature = 'my darling.';
 </script>
 
 <template>
