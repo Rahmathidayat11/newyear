@@ -26,7 +26,7 @@ Deploy the contents of `dist/` — never deploy the project root or `node_module
 
 | Asset | Expected path | If missing |
 | --- | --- | --- |
-| Background music | `public/audio/background-music.mp3` | Music button shows "Background music unavailable"; no crash. |
+| Background music | `public/audio/background-music.mp3` ("Piano Memories" by Jeff Gus) | Music button shows "Background music unavailable"; no crash. |
 | Gallery photos | `public/images/gallery/photo-1.jpg` … `photo-6.jpg` | Gallery shows styled placeholders. |
 
 The gallery ships with six bundled photos and its layout intentionally has six slots: the first
@@ -41,8 +41,9 @@ side tiles. To change the photos:
 If a gallery image is missing or fails to load, that tile gracefully falls back to the styled
 placeholder (with the entry's `label`).
 
-To add music, place the audio file at `public/audio/background-music.mp3`. The player never
-autoplays; playback starts only when the visitor clicks the music button.
+The site ships with `public/audio/background-music.mp3` ("Piano Memories" by Jeff Gus). To
+change the track, replace that file with another MP3 and rebuild. The player never autoplays;
+playback starts only when the visitor clicks the music button.
 
 ## 3. Deploy to Cloudflare Pages (recommended)
 
