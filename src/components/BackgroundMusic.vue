@@ -4,6 +4,10 @@ import { Music, Volume2, VolumeX } from 'lucide-vue-next';
 
 defineOptions({ name: 'BackgroundMusic' });
 
+const props = withDefaults(defineProps<{ showControls?: boolean }>(), {
+  showControls: true,
+});
+
 const AUDIO_SRC = '/audio/background-music.mp3';
 const DEFAULT_VOLUME_PERCENT = 35;
 
@@ -84,10 +88,30 @@ async function toggleMusic() {
     handlePlayError();
   }
 }
+
+// Called from the envelope's "Open Your Letter" click so playback starts inside
+// the user gesture (the only way browsers allow audio to begin without a
+// separate click on the music button).
+async function startPlayback() {
+  const audio = audioEl.value;
+  if (!audio || isPlaying.value) return;
+
+  isUnavailable.value = false;
+  applyVolume();
+
+  try {
+    await audio.play();
+    isPlaying.value = true;
+  } catch {
+    isPlaying.value = false;
+  }
+}
+
+defineExpose({ startPlayback });
 </script>
 
 <template>
-  <div class="bg-music-controls" role="group" aria-label="Background music controls">
+  <div v-if="props.showControls" class="bg-music-controls" role="group" aria-label="Background music controls">
     <button
       type="button"
       class="bg-music__mute"
@@ -137,7 +161,7 @@ async function toggleMusic() {
     class="bg-music__audio"
     :src="AUDIO_SRC"
     loop
-    preload="none"
+    preload="auto"
     @play="isPlaying = true"
     @error="handlePlayError"
     @pause="isPlaying = false"

@@ -12,6 +12,11 @@ import BackgroundMusic from '@/components/BackgroundMusic.vue';
 import SiteNavigation from '@/components/SiteNavigation.vue';
 
 const hasOpened = ref(false);
+const musicRef = ref<InstanceType<typeof BackgroundMusic> | null>(null);
+
+function handleOpening() {
+  void musicRef.value?.startPlayback();
+}
 
 function handleOpened() {
   if (hasOpened.value) return;
@@ -22,7 +27,12 @@ function handleOpened() {
 <template>
   <main class="app-stage">
     <Transition name="section-fade" mode="out-in">
-      <EnvelopeOpening v-if="!hasOpened" key="envelope" @opened="handleOpened" />
+      <EnvelopeOpening
+        v-if="!hasOpened"
+        key="envelope"
+        @opening="handleOpening"
+        @opened="handleOpened"
+      />
       <div v-else key="story" class="story-flow">
         <SiteNavigation />
         <WelcomeSection id="welcome" />
@@ -35,7 +45,7 @@ function handleOpened() {
       </div>
     </Transition>
 
-    <BackgroundMusic v-if="hasOpened" />
+    <BackgroundMusic ref="musicRef" :show-controls="hasOpened" />
   </main>
 </template>
 

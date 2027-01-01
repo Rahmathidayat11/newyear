@@ -3,6 +3,7 @@ import { onBeforeUnmount, ref } from 'vue';
 import { Heart } from 'lucide-vue-next';
 
 const emit = defineEmits<{
+  (event: 'opening'): void;
   (event: 'opened'): void;
 }>();
 
@@ -27,6 +28,9 @@ function emitOpenedOnce() {
 
 function openLetter() {
   if (isOpen.value) return;
+  // Emit before any timer so the music can start while the click still counts
+  // as a user gesture.
+  emit('opening');
   isOpen.value = true;
   revealTimer = window.setTimeout(() => {
     showWelcome.value = true;

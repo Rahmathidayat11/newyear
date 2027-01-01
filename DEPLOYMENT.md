@@ -42,8 +42,10 @@ If a gallery image is missing or fails to load, that tile gracefully falls back 
 placeholder (with the entry's `label`).
 
 The site ships with `public/audio/background-music.mp3` ("Piano Memories" by Jeff Gus). To
-change the track, replace that file with another MP3 and rebuild. The player never autoplays;
-playback starts only when the visitor clicks the music button.
+change the track, replace that file with another MP3 and rebuild. Playback starts
+automatically inside the "Open Your Letter" click (so browsers treat it as a user gesture),
+and the visitor can pause, resume, mute, or change the volume with the music pill in the
+bottom-right corner.
 
 ## 3. Deploy to Cloudflare Pages (recommended)
 
